@@ -191,7 +191,7 @@
                 <label for="currentAge">גיל נוכחי:</label>
                 <span class="value-tag" id="currentAgeVal">40</span>
             </div>
-            <input type="range" id="currentAge" min="18" max="79" step="1" value="40">
+            <input type="range" id="currentAge" min="18" max="80" step="1" value="40">
         </div>
 
         <div class="input-group">
@@ -223,21 +223,21 @@
                 <label for="conversionFactor">מקדם חלוקה לפנסיה:</label>
                 <span class="value-tag" id="conversionFactorVal">220</span>
             </div>
-            <input type="range" id="conversionFactor" min="200" max="300" step="1" value="220">
+            <input type="range" id="conversionFactor" min="140" max="300" step="1" value="220">
         </div>
 
         <div class="input-group">
             <div class="label-wrapper">
                 <label for="annualReturn">הנחת תשואה שנתית ממוצעת:</label>
-                <span class="value-tag" id="annualReturnVal">7%</span>
+                <span class="value-tag" id="annualReturnVal">10%</span>
             </div>
-            <input type="range" id="annualReturn" min="3" max="20" step="0.5" value="6">
+            <input type="range" id="annualReturn" min="3" max="20" step="0.5" value="10">
         </div>
 
         <div class="input-group">
             <div class="label-wrapper">
                 <label for="inflation">הנחת אינפלציה שנתית ממוצעת:</label>
-                <span class="value-tag" id="inflationVal">2%</span>
+                <span class="value-tag" id="inflationVal">2.5%</span>
             </div>
             <input type="range" id="inflation" min="0" max="10" step="0.1" value="2.5">
         </div>
@@ -288,9 +288,9 @@
 
         const totalDepositRate = 0.20833; 
 
-        // מניעת מצב שגיל נוכחי גבוה מגיל פרישה נבחר
-        if (currentAge >= retirementAge) {
-            currentAge = retirementAge - 1;
+        // עדכון הלוגיקה: גיל נוכחי יכול להיות שווה לגיל פרישה, אך לא לעבור אותו
+        if (currentAge > retirementAge) {
+            currentAge = retirementAge;
             document.getElementById('currentAge').value = currentAge;
         }
 
